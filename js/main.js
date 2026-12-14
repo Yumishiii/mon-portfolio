@@ -53,3 +53,15 @@ projectsGrid.replaceChildren(...projects.map(createProjectCard));
 } 
  
 loadProjects(); 
+
+/* ===== Formulaire de contact ===== */ 
+const contactForm = document.querySelector(".contact__form"); 
+const contactStatus = document.querySelector(".contact__status"); 
+ 
+if (contactForm && contactStatus) { 
+  contactForm.addEventListener("submit", (event) => { 
+    event.preventDefault(); 
+    contactStatus.textContent = "Merci ! (démo : aucun message n’est réellement envoyé)"; 
+    contactForm.reset(); 
+  }); 
+} 
