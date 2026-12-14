@@ -1,2 +1,55 @@
 "use strict"; 
 // Le JavaScript du portfolio : une section commentée par fonctionnalité. 
+
+/* ===== Projets ===== */ 
+const projectsGrid = document.querySelector(".projects__grid"); 
+ 
+function createProjectCard(project) { 
+  const card = document.createElement("article"); 
+  card.className = "card"; 
+ 
+  const title = document.createElement("h3"); 
+  title.className = "card__title"; 
+  title.textContent = project.name; 
+ 
+  const description = document.createElement("p"); 
+  description.className = "card__text"; 
+  description.textContent = project.description || "Pas de description disponible."; 
+ 
+  const tags = document.createElement("ul"); 
+  tags.className = "card__tags"; 
+  project.tags.forEach((tag) => { 
+    const item = document.createElement("li"); 
+    item.className = "card__tag"; 
+    item.textContent = tag; 
+    tags.append(item); 
+  }); 
+ 
+  const link = document.createElement("a"); 
+  link.className = "card__link"; 
+  link.href = project.url; 
+  link.target = "_blank"; 
+  link.rel = "noopener"; 
+  link.textContent = "Voir sur GitHub →"; 
+ 
+  card.append(title, description, tags, link); 
+  return card; 
+} 
+ 
+ 
+ 
+async function loadProjects() { 
+  if (!projectsGrid) return; 
+  try { 
+    const response = await fetch("data/projects.json"); 
+    if (!response.ok) throw new Error(`HTTP ${response.status}`); 
+    const projects = await response.json(); 
+    
+projectsGrid.replaceChildren(...projects.map(createProjectCard)); 
+  } catch (error) { 
+    projectsGrid.textContent = "Impossible de charger les projets."; 
+    console.error(error); 
+  } 
+} 
+ 
+loadProjects(); 
