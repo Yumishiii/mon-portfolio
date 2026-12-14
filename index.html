@@ -50,7 +50,19 @@
                 <p>Chargement des projets…</p> 
             </div> 
         </section> 
-        <section id="contact" class="section contact"></section> 
+        <section id="contact" class="section contact">
+            <h2 class="section__title">Me contacter</h2> 
+            <form class="contact__form"> 
+                <label class="contact__label" for="name">Nom</label> 
+                <input class="contact__input" id="name" name="name" type="text" autocomplete="name" required /> 
+                <label class="contact__label" for="email">Email</label> 
+                <input class="contact__input" id="email" name="email" type="email" autocomplete="email" required /> 
+                <label class="contact__label" for="message">Message</label> 
+                <textarea class="contact__input" id="message" name="message" rows="5" required></textarea> 
+                <button class="btn" type="submit">Envoyer</button> 
+                <p class="contact__status" role="status"></p> 
+            </form> 
+        </section> 
     </main> 
     <footer class="footer"></footer>
 </body>
