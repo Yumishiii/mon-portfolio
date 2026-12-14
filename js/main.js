@@ -70,3 +70,21 @@ if (contactForm && contactStatus) {
 const footerYear = document.querySelector(".footer__year"); 
 if (footerYear) footerYear.textContent = String(new 
 Date().getFullYear()); 
+
+/* ===== Menu mobile ===== */ 
+const navToggle = document.querySelector(".nav__toggle"); 
+const navMenu = document.querySelector(".nav__menu"); 
+ 
+if (navToggle && navMenu) { 
+  navToggle.addEventListener("click", () => { 
+    const isOpen = navMenu.classList.toggle("nav__menu--open"); 
+    navToggle.setAttribute("aria-expanded", String(isOpen)); 
+  }); 
+ 
+  navMenu.querySelectorAll("a").forEach((link) => { 
+    link.addEventListener("click", () => { 
+      navMenu.classList.remove("nav__menu--open"); 
+      navToggle.setAttribute("aria-expanded", "false"); 
+    }); 
+  }); 
+}

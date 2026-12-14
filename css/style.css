@@ -255,3 +255,81 @@ section {
   margin-top: 0.5rem; 
   list-style: none; 
 } 
+
+/* ===== Navigation ===== */ 
+.header { 
+ 
+ 
+  position: fixed; 
+  inset: 0 0 auto; 
+  z-index: 10; 
+  background: color-mix(in srgb, var(--color-bg) 80%, transparent); 
+  backdrop-filter: blur(8px); 
+} 
+ 
+.nav { 
+  display: flex; 
+  gap: 1rem; 
+  align-items: center; 
+  max-width: 1100px; 
+  margin: 0 auto; 
+  padding: 1rem 1.5rem; 
+} 
+ 
+.nav__logo { 
+  margin-right: auto; 
+  font-weight: 800; 
+  color: var(--color-text); 
+  text-decoration: none; 
+} 
+ 
+.nav__toggle { 
+  font-size: 1.5rem; 
+  color: var(--color-text); 
+  cursor: pointer; 
+  background: none; 
+  border: none; 
+} 
+ 
+.nav__menu { 
+  position: absolute; 
+  inset: 100% 0 auto; 
+  display: none; 
+  flex-direction: column; 
+  gap: 1.5rem; 
+  align-items: center; 
+  padding: 2rem 0; 
+  list-style: none; 
+  background: var(--color-bg); 
+} 
+ 
+.nav__menu--open { 
+  display: flex; 
+} 
+ 
+.nav__link { 
+ 
+ 
+  font-weight: 600; 
+  color: var(--color-text); 
+  text-decoration: none; 
+} 
+ 
+.nav__link:hover, 
+.nav__link:focus-visible { 
+  color: var(--color-accent); 
+} 
+ 
+@media (width >= 48rem) { 
+  .nav__toggle { 
+    display: none; 
+  } 
+ 
+  .nav__menu { 
+    position: static; 
+    display: flex; 
+    flex-direction: row; 
+    padding: 0; 
+    background: none; 
+  } 
+} 
