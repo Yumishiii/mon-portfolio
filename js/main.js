@@ -65,3 +65,8 @@ if (contactForm && contactStatus) {
     contactForm.reset(); 
   }); 
 } 
+
+/* ===== Année du footer ===== */ 
+const footerYear = document.querySelector(".footer__year"); 
+if (footerYear) footerYear.textContent = String(new 
+Date().getFullYear()); 
