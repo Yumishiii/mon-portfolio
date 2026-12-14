@@ -9,6 +9,14 @@
   --radius: 8px; 
   --transition: 0.3s ease; 
 } 
+
+:root[data-theme="light"] { 
+  --color-bg: #fafafa; 
+  --color-surface: #fff; 
+  --color-text: #1a1a1a; 
+  --color-muted: #555; 
+  --color-accent: #007f6b; 
+} 
  
 /* ===== Reset ===== */ 
 *, 
@@ -283,7 +291,8 @@ section {
   text-decoration: none; 
 } 
  
-.nav__toggle { 
+.nav__toggle
+.theme-toggle { 
   font-size: 1.5rem; 
   color: var(--color-text); 
   cursor: pointer; 
@@ -333,3 +342,4 @@ section {
     background: none; 
   } 
 } 
+

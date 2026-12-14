@@ -88,3 +88,24 @@ if (navToggle && navMenu) {
     }); 
   }); 
 }
+
+/* ===== Thème clair / sombre ===== */ 
+const THEME_KEY = "theme"; 
+const themeToggle = document.querySelector(".theme-toggle"); 
+function applyTheme(theme) { 
+document.documentElement.dataset.theme = theme; 
+if (!themeToggle) return; 
+const isLight = theme === "light"; 
+themeToggle.textContent = isLight ? "🌙" : "☀"; 
+themeToggle.setAttribute("aria-label", isLight ? "Activer le thème sombre" : "Activer le thème clair"); 
+} 
+const savedTheme = localStorage.getItem(THEME_KEY); 
+const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches; 
+applyTheme(savedTheme || (prefersLight ? "light" : "dark")); 
+if (themeToggle) { 
+themeToggle.addEventListener("click", () => { 
+const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light"; 
+applyTheme(nextTheme); 
+localStorage.setItem(THEME_KEY, nextTheme); 
+}); 
+} 
